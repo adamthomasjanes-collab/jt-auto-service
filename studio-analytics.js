@@ -33,6 +33,8 @@
     'details p{margin:8px auto;max-width:82ch} details{scroll-margin:120px 0 90px}',
     '@media(max-width:540px){section{font-size:13px;padding:10px 14px}.choices{width:100%;gap:8px}button{flex:1;max-width:160px}}'
   ].join('\n');
+  // The fixed garage logo extends up to 33px below the navigation bar.
+  if (!shop) style.textContent += '\n:host(:not([data-compact])) section{padding-top:48px}';
   root.append(style);
   const panel = document.createElement('section');
   panel.setAttribute('aria-label','Optional website analytics');
