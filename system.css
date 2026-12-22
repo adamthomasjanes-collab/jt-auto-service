@@ -1353,3 +1353,40 @@ body:has(.servicesConceptHero) .serviceDirectoryGrid .serviceCard p{max-width:25
 .studentCallPanel>strong{color:#fff!important;font-family:var(--display,Impact,sans-serif)!important;font-weight:900!important;text-transform:uppercase}
 .studentCallPanel>p{color:#c7cec8!important;line-height:1.55!important}
 .studentCallPanel>small{color:#d2d8d3!important}
+
+/* Keep the first keyboard action above the fixed garage header. */
+body > a.skip:not(:focus) {
+  position: fixed; left: 0; top: 0; width: 1px; height: 1px;
+  overflow: hidden; clip-path: inset(50%); white-space: nowrap;
+}
+body > a.skip:focus {
+  position: fixed; top: 12px; left: 12px; z-index: 6000;
+  outline: 3px solid #79ff00; outline-offset: 2px;
+}
+@media (max-width: 780px) {
+  .mobileBar .mobileCall, .mobileBar .mobileDirections {
+    white-space: normal !important; min-width: 0; padding-inline: 4px !important;
+    overflow-wrap: anywhere !important; line-height: 1.15;
+  }
+  .mobileBar .mobileDirections { text-transform: none; letter-spacing: 0; min-width: max-content; }
+  .mobileBar .mobileCallCta { min-width: 0; padding-inline: 3px !important; }
+  body > footer .footerBrand, body > footer .footerBrand > div { min-width: 0; }
+  body > footer .footerBrand strong { overflow-wrap: anywhere; }
+  .hero::after { content: none; }
+}
+@media (min-width: 781px) {
+  .top #nav > .navServices { flex: none; min-width: max-content; }
+  .top #nav > a:not(.navPhone), .top #nav .servicesNavButton {
+    display: inline-flex; align-items: center; min-height: 44px !important;
+  }
+}
+@media (min-width: 781px) and (max-width: 1024px) {
+  .top #nav > a.navPhone { display: none !important; }
+  .top #nav { gap: 14px; }
+  .top #nav > .navServices .servicesMenu { max-width: calc(100vw - 32px); }
+}
+@media (min-width: 781px) and (max-width: 835px) {
+  body > .top { gap: 10px; }
+  .top #nav { gap: 9px; }
+  .top > .desktop-cta { padding-inline: 14px !important; }
+}

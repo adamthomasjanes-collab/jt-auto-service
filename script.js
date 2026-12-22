@@ -154,7 +154,7 @@ const copyNodes = [];
 while (copyWalker.nextNode()) copyNodes.push(copyWalker.currentNode);
 copyNodes.forEach(node => {
   const parent = node.parentElement;
-  if (!parent || parent.closest('script,style')) return;
+  if (!parent || parent.closest('script,style,.footerBrand strong')) return;
   let text = node.nodeValue;
   noBreakNames.forEach(([name, replacement]) => { text = text.split(name).join(replacement); });
   node.nodeValue = text;
