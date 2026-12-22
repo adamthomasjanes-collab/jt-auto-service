@@ -3,7 +3,7 @@ from pathlib import Path
 import re
 import sys
 
-ROOT = Path(__file__).parent
+ROOT = Path(__file__).parent / 'public'
 PAGES = [
     'index.html', 'services.html', 'maintenance.html', 'brake-repair.html',
     'diagnostics.html', 'engine-repair.html', 'electrical-repair.html',

@@ -4,17 +4,18 @@ Marketing website for J&T Auto Service of BG in Bowling Green, Ohio.
 
 ## Deploying
 
-This is a static site. Netlify publishes the repository root using `netlify.toml`.
+Edit the files in `public/` directly. Netlify project `jtautobg` publishes
+that directory as a static site at https://jtautobg.com/ with no build step.
+The root `netlify.toml` sets the publish directory and response headers.
+Keep the optimized WebP images and the original image URLs.
 
-The repository intentionally remains in private-preview SEO mode while the team
-tests the site: pages are `noindex` and `robots.txt` blocks crawlers. Once the
-real production domain is approved, use the controlled launch utility:
+Pushing to `main` can publish to production. Start changes from the latest
+`main`, compare it to the active Netlify release, and review on a separate
+preview before an approved live release. Keep production crawling enabled.
 
-```powershell
-python tools/prepare-seo-launch.py --domain https://jtautobg.com --commit
-```
-
-Review the resulting diff before deploying that launch switch.
+The 15 public pages load `studio-analytics.js` once. Google Analytics and
+Clarity require visitor consent on the production domain. The 404 page
+stays untracked. Preserve the privacy controls when editing page templates.
 
 ## Quality checks
 
@@ -27,5 +28,5 @@ python qa-title-system.py
 ## Notes
 
 - Calls are the primary conversion path. There is no online service-request form.
-- `assets/image-audit/` contains the approved concept imagery used by the site.
+- `public/assets/image-audit/` contains the approved concept imagery used by the site.
 - Historical ZIP exports and archived snapshots stay out of this repository.

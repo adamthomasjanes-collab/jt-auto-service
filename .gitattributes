@@ -1,0 +1,3 @@
+# Preserve the exact published bytes on Windows and on Netlify.
+/public/** -text
+/netlify.toml -text

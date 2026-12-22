@@ -1,6 +1,6 @@
 from pathlib import Path
 import re, sys
-root=Path(__file__).parent
+root=Path(__file__).parent / 'public'
 customer=['index.html','services.html','about.html','reviews.html','bgsu.html','contact.html','maintenance.html','brake-repair.html','diagnostics.html','engine-repair.html','electrical-repair.html','ac-heating.html','suspension-steering.html','wheel-alignment.html']
 errors=[]
 for name in customer:

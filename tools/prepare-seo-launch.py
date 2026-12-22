@@ -9,7 +9,7 @@ import argparse, json, re
 from pathlib import Path
 from urllib.parse import urlparse
 
-ROOT=Path(__file__).resolve().parent.parent
+ROOT=Path(__file__).resolve().parent.parent / 'public'
 PUBLIC=['index.html','services.html','about.html','reviews.html','bgsu.html','contact.html','privacy.html','maintenance.html','brake-repair.html','diagnostics.html','engine-repair.html','electrical-repair.html','ac-heating.html','suspension-steering.html','wheel-alignment.html']
 DIRECTIVE='index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1'
 SOCIAL_IMAGE='/assets/social-share-jt-auto-service.png'

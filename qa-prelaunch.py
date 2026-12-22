@@ -3,7 +3,7 @@ from pathlib import Path
 import re
 import sys
 
-ROOT = Path(__file__).parent
+ROOT = Path(__file__).parent / 'public'
 PAGES = [
     'index.html', 'services.html', 'about.html', 'reviews.html', 'bgsu.html',
     'contact.html', 'privacy.html', 'maintenance.html', 'brake-repair.html',
@@ -11,9 +11,17 @@ PAGES = [
     'ac-heating.html', 'suspension-steering.html', 'wheel-alignment.html',
 ]
 errors = []
+loader = (ROOT / 'studio-analytics.js').read_text(encoding='utf-8')
+for expected in ('jtautobg.com', 'G-4ZX0MC6N1W', 'zwqej5avm9'):
+    if expected not in loader:
+        errors.append(f'Studio analytics configuration missing {expected}')
+if 'studio-analytics.js' in (ROOT / '404.html').read_text(encoding='utf-8'):
+    errors.append('404.html should remain untracked')
 for name in PAGES:
     page = ROOT / name
     html = page.read_text(encoding='utf-8')
+    if html.count('src="/studio-analytics.js"') != 1:
+        errors.append(f'{name}: expected one consent-controlled analytics loader')
     if not re.search(r'<meta[^>]+name="viewport"', html, re.I):
         errors.append(f'{name}: missing responsive viewport meta tag')
     if not re.search(r'<meta(?=[^>]*name="robots")(?=[^>]*content="index,follow)[^>]*>', html, re.I):
@@ -58,17 +66,18 @@ if "['Bowling Green', 'Bowling\\u00a0Green']" not in script:
 if "parent.closest('script,style,h1,h2,h3,h4,h5,h6')" in script:
     errors.append('script.js: proper-noun guard must also protect headings')
 card_images = {
-    'maintenance.html': 'maintenance-hero-ai-v2.png',
-    'brake-repair.html': 'brake-hero-ai.png',
-    'diagnostics.html': 'diagnostics-engine-ai.png',
-    'engine-repair.html': 'engine-hero-ai.png',
-    'electrical-repair.html': 'electrical-hero-ai.png',
-    'ac-heating.html': 'climate-hero-ai.png',
-    'suspension-steering.html': 'suspension-hero-ai.png',
-    'wheel-alignment.html': 'alignment-hero-ai.png',
+    'maintenance.html': 'maintenance-hero-ai-v2.webp',
+    'brake-repair.html': 'brake-hero-ai.webp',
+    'diagnostics.html': 'diagnostics-engine-ai.webp',
+    'engine-repair.html': 'engine-hero-ai.webp',
+    'electrical-repair.html': 'electrical-hero-ai.webp',
+    'ac-heating.html': 'climate-hero-ai.webp',
+    'suspension-steering.html': 'suspension-hero-ai.webp',
+    'wheel-alignment.html': 'alignment-hero-ai.webp',
 }
 for route, asset in card_images.items():
-    if f'.serviceCard[href="{route}"]{{--service-card-image:' not in system:
+    rule = f'.serviceCard[href="{route}"]{{--service-card-image:'
+    if rule + f"url('/assets/image-audit/{asset}')" not in system:
         errors.append(f'system.css: missing shared service-card image rule for {route}')
     if not (ROOT / 'assets' / 'image-audit' / asset).exists():
         errors.append(f'assets/image-audit/{asset}: missing service-card image asset')
